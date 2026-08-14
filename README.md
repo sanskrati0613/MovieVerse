@@ -21,8 +21,6 @@ MovieVerse is a responsive and dynamic movie search web application built using 
 |-----------|---------------|
 | ![Home](./screenshots/home.png) | ![Details](./screenshots/details.png) |
 
-> *(Add your actual screenshots in the `screenshots` folder)*
-
 ## 🔧 Installation
 
 1. **Clone the repository:**
