@@ -22,9 +22,11 @@ const Header = () => {
     const location = useLocation();
 
     // Scroll reset on route change
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [location]);
+   useEffect(() => {
+    window.scrollTo(0, 0);
+    setMobileMenu(false);
+    setShowSearch(false);
+}, [location]);
 
     // Track user auth state
     useEffect(() => {
@@ -95,6 +97,7 @@ const Header = () => {
                     <li className="menuItem" onClick={() => navigationHandler("movie")}>Movies</li>
                     <li className="menuItem" onClick={() => navigationHandler("tv")}>TV Shows</li>
                     <li className="menuItem" onClick={() => navigate("/watchlist")}>Watchlist</li>
+                    <li className="menuItem" onClick={() => navigate("/favorites")}>Favorites</li>
                     <li className="menuItem">
                         {user ? (
                             <span onClick={handleLogout}>Logout</span>
@@ -122,7 +125,8 @@ const Header = () => {
                     <ul>
                         <li onClick={() => navigationHandler("movie")}>Movies</li>
                         <li onClick={() => navigationHandler("tv")}>TV Shows</li>
-                        <li onClick={() => navigate("/watchlist")}>Watchlist</li>
+                        <li onClick={() => {navigate("/watchlist");setMobileMenu(false);}}>Watchlist</li>
+                        <li onClick={() => {navigate("/favorites");setMobileMenu(false);}}>Favorites</li>
                         <li onClick={() => {
                             if (user) {
                                 handleLogout();

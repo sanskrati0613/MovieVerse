@@ -17,21 +17,6 @@ const MovieCard = ({ data, fromSearch, mediaType }) => {
         ? url.poster + data.poster_path
         : PosterFallback;
 
-    const addToWatchlist = (e) => {
-        e.stopPropagation(); // Prevent triggering navigation
-
-        const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
-        const exists = watchlist.find((item) => item.id === data.id);
-
-        if (!exists) {
-            watchlist.push(data);
-            localStorage.setItem("watchlist", JSON.stringify(watchlist));
-            alert("Added to Watchlist!");
-        } else {
-            alert("Already in Watchlist!");
-        }
-    };
-
     return (
         <div
             className="movieCard"
@@ -47,9 +32,6 @@ const MovieCard = ({ data, fromSearch, mediaType }) => {
                         <Genres data={data.genre_ids.slice(0, 2)} />
                     </>
                 )}
-                <button className="watchlist-btn" onClick={addToWatchlist}>
-                    + Watchlist
-                </button>
             </div>
             <div className="textBlock">
                 <span className="title">{data.title || data.name}</span>

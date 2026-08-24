@@ -224,3 +224,60 @@
         }
     }
 }
+
+.detailsActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+
+    button {
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .detailsWatchlistBtn {
+        background-color: #ff2c1f;
+        color: white;
+
+        &:hover {
+            background-color: #e52419;
+        }
+
+        &.active {
+            background-color: #198754;
+        }
+    }
+
+    .detailsFavoriteBtn {
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+
+        &:hover {
+            background-color: #e91e63;
+            border-color: #e91e63;
+        }
+
+        &.active {
+            background-color: #e91e63;
+            border-color: #e91e63;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .detailsActions {
+        gap: 10px;
+
+        button {
+            font-size: 13px;
+            padding: 9px 14px;
+        }
+    }
+}

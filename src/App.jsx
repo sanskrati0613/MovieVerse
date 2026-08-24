@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from './auth/Login.jsx';
 import Signup from './auth/Signup.jsx';
-import Watchlist from "./pages/Watchlist.jsx";
+import Watchlist from "./pages/watchlist/Watchlist.jsx";
+import Favorites from "./pages/favorites/Favorites.jsx";
 import { fetchDataFromApi } from "./utils/api";
 
 import { useSelector, useDispatch } from "react-redux";
@@ -64,6 +65,7 @@ function App() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/watchlist" element={<Watchlist />} />
+                <Route path="/favorites" element={<Favorites />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route path="/:mediaType/:id" element={<Details />} />
